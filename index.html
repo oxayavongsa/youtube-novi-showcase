@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovardAI · How an AI-run YouTube channel is built | Thai</title>
+<meta name="description" content="Showcase of the @novardai YouTube channel: a cast of three characters, an automated video pipeline with quality gates, and fact-checked finance and AI education. Built by Thai.">
+<meta property="og:title" content="NovardAI: an automated, fact-checked video pipeline">
+<meta property="og:description" content="Three characters, a QC-gated pipeline, 2D to 3D. See how @novardai is built.">
+<meta property="og:image" content="https://oxayavongsa.github.io/youtube-novi-showcase/assets/channel-banner.jpg">
+<meta name="theme-color" content="#1a1b26">
+<style>
+:root{--bg:#1a1b26;--bg2:#16161e;--card:#24283b;--line:#2f334d;--tx:#c0caf5;--mut:#7f88b3;--teal:#14B8A6;--teal2:#5eead4;--amber:#ffb86b;--violet:#bb9af7;--red:#f7768e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--teal2)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(22,22,30,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap;padding:10px 20px}
+nav b{color:var(--teal);margin-right:10px}
+nav a{color:var(--tx);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px}
+nav a:hover,nav a.on{background:var(--card);color:var(--teal2)}
+.hero{padding:56px 0 36px;text-align:center;background:radial-gradient(900px 400px at 50% -10%,rgba(20,184,166,.22),transparent 70%)}
+.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.1;margin:10px 0}
+.hero h1 span{color:var(--teal2)}
+.type{min-height:1.6em;font:600 clamp(15px,3.2vw,20px)/1.4 "Fira Code",ui-monospace,Menlo,monospace;color:var(--teal)}
+.type::after{content:"▍";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{max-width:680px;margin:14px auto 22px;color:var(--mut);font-size:18px}
+.banner{border-radius:16px;border:1px solid var(--line);margin:26px auto 0;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--tx);background:var(--card);transition:.15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--teal)}
+.btn.p{background:var(--teal);color:#06201d;border-color:var(--teal)}
+section{padding:54px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(24px,4.5vw,34px);margin:0 0 6px}
+section h2 i{font-style:normal;margin-right:8px}
+.sub{color:var(--mut);margin:0 0 26px;max-width:720px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--bg2);color:var(--tx);padding:6px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--teal);color:#06201d;border-color:var(--teal);font-weight:700}
+/* cast */
+.cast .card{text-align:center;cursor:pointer;transition:.2s}
+.cast .card:hover{transform:translateY(-4px);border-color:var(--teal)}
+.cast img{border-radius:12px;margin:0 auto 10px;max-height:300px;width:auto}
+.cast .more{max-height:0;overflow:hidden;transition:max-height .35s;color:var(--mut);font-size:14px;text-align:left}
+.cast .card.open .more{max-height:220px;margin-top:8px}
+.tag{font-size:12px;color:var(--amber);letter-spacing:.08em;text-transform:uppercase}
+/* stepper */
+.steps{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.step{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:10px 14px;border-radius:12px;cursor:pointer;font-size:14px;min-width:110px;text-align:left}
+.step small{display:block;color:var(--mut)}
+.step.on{border-color:var(--teal);box-shadow:0 0 0 2px rgba(20,184,166,.3)}
+.panel{margin-top:14px;min-height:130px}
+.panel h3{margin-top:0;color:var(--teal2)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:18px 0 0;font-size:13px;color:var(--mut)}
+.flow span.n{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;color:var(--tx)}
+.flow .fail{color:var(--red)}
+/* compare slider */
+.cmp{position:relative;max-width:380px;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:pan-y}
+.cmp img{width:100%}
+.cmp .top{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.cmp .top img{height:100%;object-fit:cover}
+.cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--teal2);box-shadow:0 0 12px var(--teal);pointer-events:none}
+.cmp .bar::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--teal);color:#06201d;display:grid;place-items:center;font-weight:900}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lbl{position:absolute;bottom:10px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.65)}
+.lbl.l{left:10px}.lbl.r{right:10px;color:var(--teal2)}
+.cmpwide{max-width:520px}
+.cap{text-align:center;color:var(--mut);font-size:14px;margin-top:10px}
+/* gates */
+.gate{display:flex;gap:12px;align-items:flex-start}
+.gate .ic{font-size:26px}
+/* facts */
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.fact b{display:block;font-size:30px;color:var(--teal2);line-height:1.1}
+.fact span{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600}
+.row{display:none}
+.row.show{display:table-row}
+.skill{display:none}
+.skill.show{display:block}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;text-align:center;color:var(--mut);font-size:14px}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.type::after{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>NovardAI</b>
+<a href="#cast">Cast</a><a href="#pipeline">Pipeline</a><a href="#looks">2D to 3D</a><a href="#qc">Quality</a><a href="#results">Results</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="type" id="type" aria-live="off"></div>
+<h1>An automated channel,<br><span>built like a product</span></h1>
+<p class="lead">@novardai explains money and AI in plain English with three characters, sourced facts and a pipeline that refuses to ship broken frames. This page shows how it is made.</p>
+<div class="btns">
+<a class="btn p" href="https://www.youtube.com/@novardai">▶ Watch on YouTube</a>
+<a class="btn" href="https://www.linkedin.com/in/oxayavongsa">Work with me</a>
+<a class="btn" href="https://www.novard.ai">novard.ai</a>
+</div>
+<img class="banner" src="assets/channel-banner.jpg" alt="NovardAI channel banner with Novi, Pip and Spark on a stage" width="1280" height="720">
+</div></header>
+
+<section id="cast" class="reveal"><div class="wrap">
+<h2><i>🎭</i>The cast</h2>
+<p class="sub">Three characters with fixed looks and fixed personalities. Tap a card.</p>
+<div class="grid g3 cast">
+<div class="card" tabindex="0"><img src="assets/novi.jpg" alt="Novi, a robot with a navy TV head, gold glasses and a gold star antenna" width="420" height="560"><h3>Novi</h3><div class="tag">The host</div><div class="more">Navy TV head, cream face, gold glasses. The smart one who explains how things work and keeps the others on track.</div></div>
+<div class="card" tabindex="0"><img src="assets/pip.jpg" alt="Pip, a character with a cream square head, blond fringe and mint arms" width="420" height="560"><h3>Pip</h3><div class="tag">Novi's little brother</div><div class="more">Cream square head, blond fringe, mint accents. Excitable, makes very adult money mistakes so the lesson lands.</div></div>
+<div class="card" tabindex="0"><img src="assets/spark.jpg" alt="Spark, a character with a coral hood, gold ponytail and amber eyes" width="420" height="560"><h3>Spark</h3><div class="tag">Novi's best friend</div><div class="more">Coral hood, gold star ponytail, amber eyes. Chill, into tech and AI, usually the one holding the source.</div></div>
+</div>
+<p class="cap">Every video follows a story arc: a problem, a twist, a payoff where the lesson lands. Eyes are always open and bright.</p>
+</div></section>
+
+<section id="pipeline" class="reveal"><div class="wrap">
+<h2><i>🔁</i>The pipeline</h2>
+<p class="sub">From an idea to an upload, with checks between the steps. Click a step.</p>
+<div class="steps" id="steps" role="tablist"></div>
+<div class="card panel" id="panel"></div>
+<div class="flow"><span class="n">Idea</span>→<span class="n">Research</span>→<span class="n">Script</span>→<span class="n">Voice</span>→<span class="n">Render</span>→<span class="n">QC gates</span>→<span class="fail">fail: back to render</span>→<span class="n">Captions</span>→<span class="n">Thumbnail</span>→<span class="n">Human approval</span>→<span class="n">Upload</span></div>
+</div></section>
+
+<section id="looks" class="reveal"><div class="wrap">
+<h2><i>🔄</i>Before and after</h2>
+<p class="sub">Drag the handle. Real frames from the build: the same cast, then the same scene in 2D and 3D.</p>
+<div class="grid g3">
+<div><div class="cmp" data-l="Before" data-r="After">
+<img src="assets/look-2d.jpg" alt="2D rig version of the scene" width="536" height="963"><div class="top"><img src="assets/look-3d.jpg" alt="3D version of the scene" width="536" height="963"></div><div class="bar"></div><span class="lbl l">3D</span><span class="lbl r">2D</span><input type="range" min="0" max="100" value="50" aria-label="Compare 3D and 2D"></div><p class="cap"><b>2D rig → 3D.</b> Same scene, same voice, same source card. Left is 3D, right is 2D.</p></div>
+<div><div class="cmp">
+<img src="assets/halo-after.jpg" alt="After the fix: clean silhouettes" width="900" height="420" style="aspect-ratio:900/420;object-fit:cover"><div class="top"><img src="assets/halo-before.jpg" alt="Before the fix: ghost glow around each character" width="900" height="420"></div><div class="bar"></div><span class="lbl l">Before</span><span class="lbl r">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after the halo fix"></div><p class="cap"><b>Ghost glow fix.</b> A glow bled through gaps between body parts. Now each character is one solid silhouette.</p></div>
+<div><div class="cmp">
+<img src="assets/caption-after.jpg" alt="After: one caption line" width="540" height="960"><div class="top"><img src="assets/caption-before.jpg" alt="Before: stacked title, subtitle and caption" width="540" height="960"></div><div class="bar"></div><span class="lbl l">Before</span><span class="lbl r">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after the caption fix"></div><p class="cap"><b>Stacked captions fix.</b> Three text lines became one caption block per frame, enforced by a gate.</p></div>
+</div>
+<details><summary>See the 3D cast up close</summary>
+<img src="assets/turntable-rigged.jpg" alt="Turntable views of the three 3D characters" width="1200" height="960" style="margin:12px auto;border-radius:10px">
+<img src="assets/faces-closeup-3d.jpg" alt="Close-ups of the three 3D faces" width="1400" height="380" style="margin:12px auto;border-radius:10px">
+<div class="grid g3" style="max-width:640px;margin:auto"><img src="assets/3d-trio-frame.jpg" alt="3D cast in an office, title card" width="576" height="1024" style="border-radius:10px"><img src="assets/3d-trio-frame2.jpg" alt="3D cast under a source card" width="576" height="1024" style="border-radius:10px"><img src="assets/thumb-3d-short.jpg" alt="Thumbnail of the first 3D Short" width="405" height="720" style="border-radius:10px"></div></details>
+</div></section>
+
+<section id="qc" class="reveal"><div class="wrap">
+<h2><i>🛡️</i>Quality control</h2>
+<p class="sub">A video that fails a gate does not ship. These checks run on every video, at high level:</p>
+<div class="grid g2">
+<div class="card gate"><div class="ic">📐</div><div><h3>Safe zone</h3>Nothing important sits where the YouTube interface covers it.</div></div>
+<div class="card gate"><div class="ic">🧍</div><div><h3>Character integrity</h3>Every frame of every character is scanned for broken parts, stray strokes and halos.</div></div>
+<div class="card gate"><div class="ic">💬</div><div><h3>Captions</h3>One caption block per frame, no stacked text, inside the safe zone.</div></div>
+<div class="card gate"><div class="ic">🔊</div><div><h3>Loudness</h3>Consistent volume across videos with headroom against distortion.</div></div>
+<div class="card gate"><div class="ic">👀</div><div><h3>Human review</h3>Automated gates catch artifacts, not taste. A person looks at contact sheets before anything is approved.</div></div>
+<div class="card gate"><div class="ic">📚</div><div><h3>Fact-check</h3>Every number is tagged <b>verified</b>, <b>secondary</b> or <b>must re-verify</b> and tied to a primary source. Numbers are never invented.</div></div>
+</div>
+<img src="assets/caption-cues-qc.jpg" alt="Contact sheet from a caption check showing one caption per frame" width="1080" height="768" style="margin:22px auto 0;border-radius:12px;max-width:640px">
+<p class="cap">Caption check contact sheet from one Short.</p>
+<details><summary>Example: how a statistic gets checked</summary>
+<p>The first 3D Short cites the World Economic Forum <i>Future of Jobs Report 2025</i>: 170 million jobs created and 92 million displaced by 2030, a net gain of 78 million. Each number was matched to the WEF press release and the report text, the survey size to the report, and the on-screen card says these are employer projections, not guarantees. The source is named first in the description.</p></details>
+</div></section>
+
+<section id="results" class="reveal"><div class="wrap">
+<h2><i>📈</i>Results so far</h2>
+<p class="sub">Only things that can be verified on the channel. The channel started publishing on Nov 28, 2026. No view or revenue numbers are claimed.</p>
+<div class="facts">
+<div class="fact"><b>11</b><span>videos re-rendered with the fixes and re-uploaded on Dec 2</span></div>
+<div class="fact"><b>0</b><span>character-integrity issues across the 11 re-renders (51,945 frames checked)</span></div>
+<div class="fact"><b>3</b><span>characters, 2D and now 3D</span></div>
+<div class="fact"><b>1</b><span>3D Short approved on Dec 3</span></div>
+</div>
+<h3 style="margin-top:30px">Videos</h3>
+<div class="chips" id="vf"><button class="chip on" data-f="all">All</button><button class="chip" data-f="live">Live</button><button class="chip" data-f="sched">Scheduled</button></div>
+<div style="overflow-x:auto"><table id="vt">
+<tr><th>Video</th><th>Type</th><th>Status</th></tr>
+<tr class="row show" data-s="live"><td><a href="https://youtube.com/shorts/U8WCFxbCjlI">A $6 coffee adds up to $1,560 a year</a></td><td>Short</td><td>Live</td></tr>
+<tr class="row show" data-s="live"><td><a href="https://youtube.com/shorts/uwqHoZq4gWI">A chatbot invented a job on her resume</a></td><td>Short</td><td>Live Dec 3</td></tr>
+<tr class="row show" data-s="sched"><td>What share of a FICO score is payment history?</td><td>Short</td><td>Dec 4</td></tr>
+<tr class="row show" data-s="sched"><td>Is AI coming for your job? Here's the plot twist</td><td>Short</td><td>Dec 5</td></tr>
+<tr class="row show" data-s="sched"><td>$100 at 20% interest becomes $120 in a year</td><td>Short</td><td>Dec 6</td></tr>
+<tr class="row show" data-s="sched"><td>Your $100 From 2000 Is Now Worth Half</td><td>Short</td><td>Dec 7</td></tr>
+<tr class="row show" data-s="sched"><td>AI Doesn't Read Words. It Reads Tokens</td><td>Short</td><td>Dec 8</td></tr>
+<tr class="row show" data-s="sched"><td>The Rule of 72: When Does Money Double?</td><td>Short</td><td>Dec 9</td></tr>
+<tr class="row show" data-s="sched"><td>Why AI Makes Stuff Up (OpenAI Explained It)</td><td>Short</td><td>Dec 10</td></tr>
+<tr class="row show" data-s="sched"><td>Why Your Money Shrinks (and How It Can Grow)</td><td>Long, 10 min</td><td>Dec 11</td></tr>
+<tr class="row show" data-s="sched"><td>How ChatGPT Actually Works: Tokens to Hallucinations</td><td>Long, 10 min</td><td>Dec 13</td></tr>
+</table></div>
+<p class="cap">Scheduled videos publish at 9:00 AM Pacific. More are on the channel already; <a href="https://www.youtube.com/@novardai">see the full list on YouTube</a>.</p>
+<div class="grid g3" style="margin-top:18px"><img src="assets/thumb-long3.jpg" alt="Thumbnail: Why Your Money Shrinks" width="960" height="540" style="border-radius:12px"><img src="assets/thumb-long4.jpg" alt="Thumbnail: How ChatGPT Actually Works" width="960" height="540" style="border-radius:12px"><img src="assets/shorts-contact-sheet.jpg" alt="Contact sheet of Shorts thumbnails" width="1400" height="1058" style="border-radius:12px;object-fit:cover"></div>
+</div></section>
+
+<section id="skills" class="reveal"><div class="wrap">
+<h2><i>🧰</i>What this shows</h2>
+<p class="sub">The channel is a working example of these skills. Filter by area.</p>
+<div class="chips" id="sf"><button class="chip on" data-f="all">All</button><button class="chip" data-f="ai">Applied AI</button><button class="chip" data-f="auto">Automation</button><button class="chip" data-f="agent">Agents</button><button class="chip" data-f="qc">QC engineering</button><button class="chip" data-f="fact">Fact-checking</button></div>
+<div class="grid g2" id="sk">
+<div class="card skill show" data-t="ai"><h3>Applied AI</h3>AI voices, generated imagery, 3D character models and an AI-assisted script process, combined into one consistent product with a locked style.</div>
+<div class="card skill show" data-t="auto"><h3>Automation</h3>An end-to-end video pipeline: scripts to voice to render to captions to thumbnails, repeatable and scriptable, with one scene file per video.</div>
+<div class="card skill show" data-t="agent"><h3>Agents</h3>Agent-assisted production with explicit guardrails: nothing publishes without human approval, and decisions are logged with dates and reasons.</div>
+<div class="card skill show" data-t="qc"><h3>QC engineering</h3>Automated gates that block a render: safe zones, per-frame character integrity, caption rules, loudness. Each gate was added after a real defect.</div>
+<div class="card skill show" data-t="fact"><h3>Compliance-grade fact-checking</h3>Source tags on every statistic, primary sources first, re-verification on recording day, and plain disclosure of AI-generated voices and visuals. Background: about ten years in payroll and compliance.</div>
+<div class="card skill show" data-t="ai auto"><h3>Shipping under constraints</h3>Rendering on limited hardware, a staged swap of 11 videos in one evening, rollback plans, and a changelog that records each change.</div>
+</div></div></section>
+
+<section id="contact" class="reveal"><div class="wrap" style="text-align:center">
+<h2><i>🤝</i>Hiring or partnering?</h2>
+<p class="sub" style="margin:0 auto 22px">I build applied AI systems that do real operational work. Open to forward deployed engineer and applied AI builder roles, and to partners and investors for Novard.ai.</p>
+<div class="btns">
+<a class="btn p" href="https://www.linkedin.com/in/oxayavongsa">Connect on LinkedIn</a>
+<a class="btn" href="https://www.novard.ai">novard.ai</a>
+<a class="btn" href="https://www.youtube.com/@novardai">YouTube @novardai</a>
+<a class="btn" href="https://github.com/oxayavongsa">GitHub profile</a>
+</div></div></section>
+
+<footer><div class="wrap">Education only. Not financial advice. Characters and videos use AI-generated voices and visuals.<br>© NovardAI · Built by Thai</div></footer>
+
+<script>
+(function(){
+var lines=["How @novardai is built","Novi · Pip · Spark","From 2D rig to 3D cast","Quality gates before every upload"];
+var el=document.getElementById('type'),li=0,ci=0,del=false;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=lines[0];}else{
+(function tick(){var s=lines[li];ci+=del?-1:1;el.textContent=s.slice(0,ci);
+var d=del?30:70;if(!del&&ci===s.length){d=1400;del=true}else if(del&&ci===0){del=false;li=(li+1)%lines.length;d=300}
+setTimeout(tick,d)})();}
+var S=[
+["Idea","Pick a topic","Two niches only: finance and business, and technology and AI. Each idea has to fit a planned series and have a story, not just facts."],
+["Research","Fact-check","Primary sources first. Every statistic gets a tag (verified, secondary, must re-verify) and a freshness label. Finance is explanation only, never advice."],
+["Script","Hooks and arc","Five hooks are written and scored, the best two kept. The script is a mini-story with a hook, a turn, a body where each beat has an on-screen cue, and one call to action."],
+["Voice","AI voices","Each character has its own voice. Word-level timing drives captions, lip-sync and when cards appear."],
+["Render","2D rig or 3D","The cast is rendered frame by frame, 2D rig for the early videos and 3D models for new ones, with lip-sync, blinks and gestures. Charts and numbers are drawn in code."],
+["QC gates","Fail fast","Safe zone, character integrity, captions, hair, eyes, loudness. A failure sends the video back to render."],
+["Captions","Loudness","Karaoke-style captions, English subtitles, and audio normalized with true-peak headroom."],
+["Thumbnail","Title","Short titles, thumbnails of three words or fewer that do not repeat the title, no hype words."],
+["Approval","Human in the loop","Nothing publishes until a person approves it."],
+["Upload","Studio checks","Audience, language, subtitles, AI-content disclosure and schedule are set, then the video is checked once it is up."]];
+var st=document.getElementById('steps'),pn=document.getElementById('panel');
+S.forEach(function(s,i){var b=document.createElement('button');b.className='step';b.setAttribute('role','tab');b.innerHTML='<b>'+(i+1)+'. '+s[0]+'</b><small>'+s[1]+'</small>';b.onclick=function(){pick(i)};st.appendChild(b)});
+function pick(i){[].forEach.call(st.children,function(c,j){c.classList.toggle('on',i===j)});pn.innerHTML='<h3>'+(i+1)+'. '+S[i][0]+': '+S[i][1]+'</h3><p style="margin:0">'+S[i][2]+'</p>'}
+pick(0);
+document.querySelectorAll('.cast .card').forEach(function(c){function t(){c.classList.toggle('open')}c.addEventListener('click',t);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+document.querySelectorAll('.cmp').forEach(function(c){var r=c.querySelector('input'),t=c.querySelector('.top'),b=c.querySelector('.bar');function u(){var v=r.value;t.style.clipPath='inset(0 '+(100-v)+'% 0 0)';b.style.left=v+'%'}r.addEventListener('input',u);u()});
+function filt(box,sel,attr){document.getElementById(box).addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});var f=b.dataset.f;document.querySelectorAll(sel).forEach(function(x){var v=(x.dataset[attr]||'');x.classList.toggle('show',f==='all'||v.split(' ').indexOf(f)>-1)})})}
+filt('vf','#vt .row','s');filt('sf','#sk .skill','t');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(x){io.observe(x)});
+var links=document.querySelectorAll('nav a'),secs=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'))});
+addEventListener('scroll',function(){var y=scrollY+120,k=-1;secs.forEach(function(s,i){if(s.offsetTop<=y)k=i});links.forEach(function(a,i){a.classList.toggle('on',i===k)})},{passive:true});
+})();
+</script>
+</body>
+</html>
