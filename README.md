@@ -40,6 +40,8 @@ flowchart LR
 
 ## 🔄 2D to 3D, and the fixes along the way
 
+<p align="center"><a href="https://youtube.com/shorts/z4YNRA2IguM"><img src="assets/preview-3d-short.gif" width="240" alt="Preview of the first 3D Short" /></a><br/><sub>First 3D Short, 8-second preview. <a href="https://youtube.com/shorts/z4YNRA2IguM">Watch the full Short</a>.</sub></p>
+
 <table>
 <tr>
 <td width="33%"><img src="assets/look-2d.jpg" alt="2D version of a scene" /><br/><sub><b>2D rig.</b> Same scene, voice and source card.</sub></td>
@@ -80,8 +82,8 @@ Before (top) a glow showed through gaps between body parts. After (bottom) each 
 Only what is verifiable on the channel. Publishing started on Nov 28, 2026. No view or revenue numbers are claimed.
 
 - 11 videos were re-rendered with the fixes and re-uploaded on Dec 2, 2026. Character-integrity gate: 0 issues across all 11 (51,945 frames).
-- [A $6 coffee adds up to $1,560 a year](https://youtube.com/shorts/U8WCFxbCjlI) and [A chatbot invented a job on her resume](https://youtube.com/shorts/uwqHoZq4gWI) are live. Nine more videos are scheduled through Dec 13.
-- The first 3D Short was approved on Dec 3, 2026.
+- [A $6 coffee adds up to $1,560 a year](https://youtube.com/shorts/U8WCFxbCjlI) and [A chatbot invented a job on her resume](https://youtube.com/shorts/uwqHoZq4gWI) are live, as is the 3D Short. Nine more videos are scheduled through Dec 13.
+- The first 3D Short is live (Dec 3, 2026): [AI Jobs by 2030: Created vs Erased](https://youtube.com/shorts/z4YNRA2IguM).
 
 ## 🧰 What this shows
 
